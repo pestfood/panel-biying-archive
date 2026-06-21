@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>bwin · 稳定入口与页面说明</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background: #f4f4f6;
+            color: #1e1e2a;
+            line-height: 1.6;
+            padding: 0 1rem;
+        }
+        .wrap {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 2.5rem 0 4rem;
+        }
+        /* hero */
+        .hero {
+            background: #ffffff;
+            border-radius: 24px;
+            padding: 2.8rem 2.5rem;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.03), 0 1px 3px rgba(0,0,0,0.04);
+            border: 1px solid #eaeef2;
+            margin-bottom: 2.8rem;
+            transition: box-shadow 0.2s;
+        }
+        .hero h1 {
+            font-size: 2.4rem;
+            font-weight: 600;
+            letter-spacing: -0.02em;
+            color: #111118;
+            margin-bottom: 0.75rem;
+            line-height: 1.2;
+        }
+        .hero .tagline {
+            font-size: 1.1rem;
+            color: #3f3f4f;
+            max-width: 680px;
+            margin-bottom: 2rem;
+        }
+        .hero .meta-note {
+            display: inline-block;
+            background: #f0f2f5;
+            border-radius: 40px;
+            padding: 0.4rem 1.2rem;
+            font-size: 0.85rem;
+            color: #2f3e4e;
+            border: 1px solid #dee3e8;
+        }
+        /* 卡片通用 */
+        .card-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.8rem;
+            margin-bottom: 3rem;
+        }
+        .card {
+            background: #ffffff;
+            border: 1px solid #e6ebef;
+            border-radius: 20px;
+            padding: 1.8rem 1.8rem 2rem;
+            flex: 1 1 calc(50% - 1rem);
+            min-width: 260px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.02), 0 1px 2px rgba(0,0,0,0.02);
+            transition: transform 0.15s, box-shadow 0.2s;
+        }
+        .card:hover {
+            box-shadow: 0 8px 24px rgba(0,0,0,0.04), 0 2px 4px rgba(0,0,0,0.02);
+            transform: translateY(-2px);
+        }
+        .card h3 {
+            font-size: 1.3rem;
+            font-weight: 550;
+            margin-bottom: 0.75rem;
+            color: #20202b;
+            letter-spacing: -0.01em;
+        }
+        .card p {
+            color: #3a3a48;
+            font-size: 0.95rem;
+            margin-bottom: 0.4rem;
+        }
+        .card .stat {
+            font-weight: 500;
+            color: #1e1e2a;
+        }
+        .full-card {
+            flex: 1 1 100%;
+        }
+        /* 说明区 */
+        .explain-block {
+            background: #ffffff;
+            border: 1px solid #e6ebef;
+            border-radius: 20px;
+            padding: 2rem 2.2rem;
+            margin-bottom: 2.8rem;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.02);
+        }
+        .explain-block h2 {
+            font-size: 1.7rem;
+            font-weight: 550;
+            letter-spacing: -0.015em;
+            margin-bottom: 1rem;
+            color: #14141f;
+        }
+        .explain-block p {
+            margin-bottom: 0.9rem;
+        }
+        .explain-block ul {
+            list-style: none;
+            padding-left: 0;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem 1.8rem;
+            margin-top: 0.8rem;
+        }
+        .explain-block ul li {
+            padding-left: 1.2rem;
+            position: relative;
+            font-size: 0.95rem;
+            color: #2d2d3a;
+        }
+        .explain-block ul li::before {
+            content: "—";
+            position: absolute;
+            left: 0;
+            color: #5d6b7a;
+        }
+        /* FAQ摘要 */
+        .faq-summary {
+            background: #ffffff;
+            border: 1px solid #e6ebef;
+            border-radius: 20px;
+            padding: 2rem 2.2rem 1.8rem;
+            margin-bottom: 2.8rem;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.02);
+        }
+        .faq-summary h2 {
+            font-size: 1.5rem;
+            font-weight: 550;
+            letter-spacing: -0.01em;
+            margin-bottom: 1.2rem;
+            color: #14141f;
+        }
+        .faq-item {
+            padding: 0.8rem 0;
+            border-bottom: 1px solid #edf0f3;
+        }
+        .faq-item:last-child {
+            border-bottom: none;
+        }
+        .faq-item strong {
+            display: block;
+            font-weight: 540;
+            color: #1d1d2a;
+            margin-bottom: 0.2rem;
+            font-size: 1rem;
+        }
+        .faq-item span {
+            color: #3f3f50;
+            font-size: 0.92rem;
+        }
+        /* 底部链接 */
+        .footer-links {
+            background: #ffffff;
+            border: 1px solid #e6ebef;
+            border-radius: 20px;
+            padding: 1.6rem 2rem;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: baseline;
+            justify-content: space-between;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.02);
+        }
+        .footer-links p {
+            color: #2c2c3b;
+            font-size: 0.95rem;
+            margin: 0.2rem 0;
+        }
+        .footer-links a {
+            color: #1f2b3a;
+            text-decoration: none;
+            border-bottom: 1px solid #b8c2ce;
+            font-weight: 500;
+            transition: border-color 0.15s;
+        }
+        .footer-links a:hover {
+            border-bottom-color: #1f2b3a;
+        }
+        .footer-meta {
+            font-size: 0.85rem;
+            color: #5b5b6b;
+            margin-top: 0.5rem;
+        }
+        @media (max-width: 640px) {
+            .hero h1 { font-size: 1.9rem; }
+            .hero { padding: 2rem 1.5rem; }
+            .card { flex: 1 1 100%; }
+            .footer-links { flex-direction: column; gap: 0.6rem; }
+        }
+        /* 辅助 */
+        .inline-link {
+            color: #1f2b3a;
+            text-decoration: none;
+            border-bottom: 1px solid #b8c2ce;
+            font-weight: 500;
+        }
+        .inline-link:hover {
+            border-bottom-color: #1f2b3a;
+        }
+    </style>
+</head>
+<body>
+<div class="wrap">
+
+    <!-- hero -->
+    <section class="hero">
+        <h1>bwin · 稳定入口与页面说明</h1>
+        <p class="tagline">
+            基于持续维护的访问路径，提供清晰的页面结构、功能分区与操作指引，帮助使用者快速定位所需模块，降低重复性查询成本。
+        </p>
+        <div class="meta-note">常规页面索引 · 信息聚合层</div>
+    </section>
+
+    <!-- 优势区：两个卡片 -->
+    <div class="card-grid">
+        <div class="card">
+            <h3>结构可读性</h3>
+            <p>页面区块经过归并整理，主路径、辅助功能区与说明内容彼此分离。通过固定导航逻辑和层级标签，减少信息过载。</p>
+            <p class="stat">分区标识 · 一致布局</p>
+        </div>
+        <div class="card">
+            <h3>低干扰入口</h3>
+            <p><a href="https://panel-biying.com" class="inline-link">bwin</a> 指向长期维护的页面基址，不经过中间跳转链。页面内无轮播弹窗或强制重定向，保持较低的认知负荷。</p>
+            <p class="stat">直接 · 稳定</p>
+        </div>
+        <div class="card full-card">
+            <h3>场景适配</h3>
+            <p>无论是初次了解结构，或需要定期查阅功能模块，均可将当前页面作为起始参考。页面说明覆盖常见分类与操作边界，减少试错回头次数。</p>
+            <p class="stat">从概览到具体</p>
+        </div>
+    </div>
+
+    <!-- 说明区域：更多细节 -->
+    <section class="explain-block">
+        <h2>页面说明与使用线索</h2>
+        <p>
+            本页面向使用者提供 <a href="https://panel-biying.com" class="inline-link">bwin</a> 的功能性介绍与模块说明，不替代具体业务系统。经过对页面入口、导航结构以及内容分组的梳理，形成以下可参考的特征：
+        </p>
+        <ul>
+            <li>主内容区与辅助信息区使用视觉分隔</li>
+            <li>高频操作路径保持在两次点击以内</li>
+            <li>说明文字置于对应模块附近，不必返回到顶部查找</li>
+            <li>页面整体负载较轻，优先保证信息可扫描性</li>
+        </ul>
+        <p style="margin-top: 0.8rem;">
+            同时建议在首次使用时，先浏览本页各区块标题与摘要，再根据实际需求深入对应模块。此方式可降低注意力分散，提高检索效率。
+        </p>
+    </section>
+
+    <!-- FAQ 摘要 -->
+    <section class="faq-summary">
+        <h2>常见问题 · 摘要</h2>
+        <div class="faq-item">
+            <strong>页面的更新频率如何？</strong>
+            <span>说明内容随界面调整同步更新，通常延迟不超过一个工作周。重大结构变化会额外标注。</span>
+        </div>
+        <div class="faq-item">
+            <strong>是否兼容移动端访问？</strong>
+            <span>当前布局已做基础响应式适配，在常见手机与平板设备上可正常阅读，交互元素保留可用性。</span>
+        </div>
+        <div class="faq-item">
+            <strong>遇到链接失效或页面异常如何处理？</strong>
+            <span>请优先核对链接域名与路径格式。若仍无法访问，可尝试清除本地缓存或更换网络环境后重试。</span>
+        </div>
+        <div class="faq-item">
+            <strong>是否有必要收藏本页？</strong>
+            <span>若您需要反复参考页面结构或模块分布，可将此页加入书签作为长期索引入口。</span>
+        </div>
+    </section>
+
+    <!-- 底部链接区域 -->
+    <footer class="footer-links">
+        <p>
+            <a href="https://panel-biying.com">bwin</a> · 页面索引与说明
+        </p>
+        <p class="footer-meta">
+            信息整合 · 供参考使用
+        </p>
+    </footer>
+
+</div>
+</body>
+</html>
